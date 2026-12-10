@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Evergreen wreath">
+  <circle cx="32" cy="29" r="21" fill="none" stroke="#244735" stroke-width="10"/>
+  <path fill="#92342c" d="m32 46-13-8v17l13-6 13 6V38Z"/>
+  <circle cx="32" cy="47" r="5" fill="#92342c"/>
+</svg>
