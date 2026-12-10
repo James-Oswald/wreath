@@ -67,7 +67,7 @@ try:
           votes:votes.map(a=>a.getAttribute('href')), first:{top:first.top,bottom:first.bottom,width:first.width,height:first.height},
           images:[...document.images].map(i=>({alt:i.alt,src:i.getAttribute('src')})),forms:document.querySelectorAll('form').length,note:document.querySelector('.vote-note')?.textContent}""")
         assert not report['overflow'], report
-        assert report['votes']==[official] and report['note']=='Opens the official contest voting form.', report
+        assert report['votes']==[official] and report['note']=='(requires CAC sign-in)', report
         assert report['first']['top']>=0 and report['first']['bottom']<=800 and report['first']['height']>=44,report
         assert len(report['images'])==4 and all(i['alt'] for i in report['images']) and report['forms']==0,report
         for src in [i['src'] for i in report['images']]:
@@ -78,7 +78,7 @@ try:
             args.screenshots.mkdir(parents=True,exist_ok=True)
             (args.screenshots/f'wreath-{width}.png').write_bytes(base64.b64decode(wd('/screenshot')))
             (args.screenshots/f'wreath-full-{width}.png').write_bytes(base64.b64decode(wd('/moz/screenshot/full')))
-        print(f'PASS {width}px: four original-photo derivatives, single exact voting link, visible CTA, no clipping or forms',flush=True)
+        print(f'PASS {width}px: four original-photo derivatives, single exact voting link, CAC note, visible CTA, no clipping or forms',flush=True)
 finally:
     if session:
         try: request(driver+'/session/'+session,method='DELETE')
